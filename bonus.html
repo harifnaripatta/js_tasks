@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS Task 2</title>
+    <style>
+      table {
+        border: 1px solid #000;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      th,
+      td {
+        border: 1px solid #000;
+        border-collapse: collapse;
+        padding: 5px;
+        width: 100px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <p>
+      2. The current year and the year in which the employee joined the
+      organization are entered through the keyboard. If the number of years for
+      which the employee has served the organization is greater than 3 then a
+      bonus of Rs. 2500/- is given to the employee. If the years of service are
+      not greater than 3, then the program should do nothing.
+    </p>
+    <input
+      id="joint_year"
+      type="number"
+      placeholder="please enter your joint year"
+    />
+    <input
+      id="current_year"
+      type="number"
+      placeholder="enter your current year"
+    />
+    <button onclick="findBonus()">Calculate Bonus</button>
+    <div id="output"></div>
+    <script>
+      function findBonus() {
+        const jointYear = Number(document.getElementById("joint_year").value);
+
+        const currentYear = Number(
+          document.getElementById("current_year").value
+        );
+        const output = document.getElementById("output");
+        const howManyYear = currentYear - jointYear;
+        let bonus = 0;
+        if (howManyYear > 3) {
+          bonus = 2500;
+        } else {
+        }
+        output.innerHTML = `
+        <table>
+            <tr>
+                <th>Joint Year</th>
+                <td>${jointYear}</td>
+            </tr>
+            <tr>
+                <th>Current Year</th>
+                <td>${currentYear}</td>
+            </tr>
+            <tr>
+                <th>Defference</th>
+                <td>${howManyYear}</td>
+            </tr>
+            <tr>
+                <th>Bonus</th>
+                <td>${bonus}</td>
+            </tr>
+        </table>
+        `;
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS Mark Task</title>
+    <style>
+      table {
+        border: 1px solid #000;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      th,
+      td {
+        border: 1px solid #000;
+        border-collapse: collapse;
+        padding: 5px;
+        width: 100px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <label for="m1">Mark 1</label>
+    <input id="m1" type="number" placeholder="Enter Mark 1" />
+    <br />
+    <br />
+    <label for="m2">Mark 2</label>
+    <input id="m2" type"number" placeholder="Enter Your Mark 2">
+    <br />
+    <br />
+    <label for="m3">Mark 3</label>
+    <input id="m3" type="number" placeholder="Enter Your Mark 3" />
+    <br />
+    <br />
+    <button onclick="findResult()">Calculate</button>
+
+    <div id="output"></div>
+
+    <script>
+      function findResult() {
+        const m1Element = document.getElementById("m1");
+        const m2Element = document.getElementById("m2");
+        const m3Element = document.getElementById("m3");
+
+        const m1 = Number(m1Element.value);
+        const m2 = Number(m2Element.value);
+        const m3 = Number(m3Element.value);
+
+        if (
+          m1Element.value == "" ||
+          m2Element.value == "" ||
+          m3Element.value == ""
+        ) {
+          alert("Please fill all mark details");
+          return;
+        }
+
+        if (m1 > 100 || m1 < 0) {
+          alert("Please ener proper mark 1 detils");
+          m1Element.focus();
+          return;
+        } else if (m2 > 100 || m1 < 0) {
+          alert("Please ener proper mark 2 detils");
+          m1Element.focus();
+          return;
+        } else if (m3 > 100 || m1 < 0) {
+          alert("Please ener proper mark 3 detils");
+          m1Element.focus();
+          return;
+        }
+
+        const totalMark = m1 + m2 + m3;
+        const average = totalMark / 3;
+        let result = "";
+        let grade = "";
+
+        if (m1 >= 35 && m2 >= 35 && m3 >= 35) {
+          result = "Pass";
+          if (average >= 90 && average <= 100) {
+            grade = "A";
+          } else if (average >= 80 && average <= 89) {
+            grade = "B";
+          } else if (average >= 70 && average <= 79) {
+            grade = "C";
+          } else {
+            grade = "D";
+          }
+        } else {
+          result = "Fail";
+          grade = "No Grade";
+        }
+
+        document.getElementById("output").innerHTML = `
+    <table>
+      <tr>
+          <th>Mark 1</th>
+          <td>${m1}</td>
+      </tr>
+      <tr>
+          <th>Mark 2</th>
+          <td>${m2}</td>
+      </tr>
+      <tr>
+          <th>Mark 3</th>
+          <td>${m3}</td>
+      </tr>
+      <tr>
+          <th>Total Mark</th>
+          <td>${totalMark}</td>
+      </tr>
+      <tr>
+          <th>Average</th>
+          <td>${average.toFixed(2)}</td>
+      </tr>
+      <tr>
+          <th>Result</th>
+          <td>${result}</td>
+      </tr>
+      <tr>
+          <th>Grade</th>
+          <td>${grade}</td>
+      </tr>
+    </table>
+    `;
+      }
+    </script>
+  </body>
+</html>

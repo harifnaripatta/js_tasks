@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task-1</title>
+    <style>
+      table {
+        border: 1px solid #000;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      th,
+      td {
+        border: 1px solid #000;
+        border-collapse: collapse;
+        padding: 5px;
+        width: 100px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <p>
+      1. while purchasing certain items, a discount of 10% is offered if the
+      quantity purchased is more than 1000. If quantity and price per item are
+      input through the keyboard, write a program to calculate the total
+      expenses.
+    </p>
+    <input
+      id="quantily"
+      type="number"
+      placeholder="please enter your quantily"
+    />
+    <input id="amount" type="number" placeholder="please enter  your amount" />
+    <button onclick="discountFind()">Discount Calcalation</button>
+
+    <div id="output"></div>
+
+    <script>
+      function discountFind() {
+        const qty = Number(document.getElementById("quantily").value);
+        const price = Number(document.getElementById("amount").value);
+        const output = document.getElementById("output");
+        const amount = qty * price;
+        let discount = 0;
+        if (qty > 1000) {
+          discount = amount * 0.1;
+        }
+
+        output.innerHTML = `
+        <table>
+          <tr>
+            <th>Quantiy</th>
+            <td>${qty}</td>
+          </tr>
+          <tr>
+            <th>Price</th>
+            <td>${price}</td>
+          </tr>
+          <tr>
+            <th>Amount</th>
+            <td>${amount}</td>
+          </tr>
+          <tr>
+            <th>Discount</th>
+            <td>${discount}</td>
+          </tr>
+          <tr>
+            <th>Total Amount</th>
+            <td>${amount - discount}</td>
+          </tr>
+        </table>;
+        `;
+      }
+    </script>
+  </body>
+</html>
